@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zabumba · Objetos com memória</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Apresentação da marca: identidade, vídeo, posts e prévia do site.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Zabumba · Objetos com memória">
+<meta property="og:description" content="Apresentação da marca: identidade, vídeo, posts e prévia do site.">
+<meta property="og:url" content="https://brunaopessoa.github.io/zabumba/">
+<meta property="og:image" content="https://brunaopessoa.github.io/zabumba/img/cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400;500;700&family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="site/fontes/fontes.css">
+<style>
+:root{color-scheme:light;--cal:#F4F0E8;--areia:#D8CFC0;--jac:#2C221E;--terra:#A85A3A;--musgo:#4A5240;--claro:#D9A184;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Alegreya Sans','Segoe UI',sans-serif;
+--cob:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 106 106'%3E%3Crect width='106' height='106' fill='%23F4F0E8'/%3E%3Crect x='3' y='3' width='100' height='100' fill='%23A85A3A'/%3E%3Cpath transform='translate(3 3)' fill='%23F4F0E8' d='M72 28A22 22 0 1 1 72 72A22 22 0 1 1 28 72A22 22 0 1 1 28 28A22 22 0 1 1 72 28Z'/%3E%3Ccircle cx='53' cy='53' r='6' fill='%23A85A3A'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:55px}
+body{margin:0;background:var(--cal);color:var(--jac);font:18px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,60px)}
+h3{font-size:28px}
+img,video{display:block;max-width:100%}
+button,.b{font:500 17px/1 var(--sans);min-height:46px;padding:0 22px;border-radius:99px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
+button:hover{background:var(--jac);color:var(--cal);border-color:var(--jac)}
+.esc button:hover{background:var(--cal);color:var(--jac);border-color:var(--cal)}
+:focus-visible{outline:3px solid var(--claro);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--jac);color:var(--cal);display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:max(3vw,10px)}
+nav a{flex:1 0 auto;text-align:center;color:var(--areia);text-decoration:none;padding:16px 14px;font-size:17px;line-height:20px;border-bottom:4px solid transparent}
+nav a[aria-current]{color:#fff;border-color:var(--claro)}
+
+section{min-height:calc(100svh - 56px);padding:clamp(44px,6vh,84px) max(5vw,18px);display:grid;align-content:center}
+.in{width:100%;max-width:1240px;margin-inline:auto}
+.topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:30px}
+.topo p{max-width:36em;margin-top:12px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.esc{color:var(--cal)}
+
+#inicio{padding:0;min-height:100svh;grid-template-columns:1.15fr 1fr;align-content:stretch}
+#inicio>div:first-child{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:48px max(5vw,18px)}
+#inicio h1{font-size:clamp(38px,6.2vw,92px);letter-spacing:.2em}
+#inicio .sub{font-size:clamp(20px,2vw,28px);font-weight:300;letter-spacing:.08em;color:var(--musgo)}
+#inicio svg{width:clamp(80px,9vw,130px)}
+#inicio small{font-size:17px;color:var(--musgo)}
+#inicio button{align-self:start;background:var(--terra);border-color:var(--terra);color:#fff}
+#inicio button:hover{background:var(--jac)}
+.parede{background:var(--cob) 0 0/clamp(90px,12.5vw,180px)}
+
+#essencia{background:var(--jac)}
+#essencia .in{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+#essencia h2{font-style:italic;font-size:clamp(44px,6.4vw,88px);margin-bottom:28px}
+#essencia .in>div>p{font-family:var(--serif);font-size:clamp(21px,1.9vw,26px);line-height:1.4;color:#e9e1d4;margin-bottom:16px}
+dl{margin:0}
+dl div{padding:20px 0;border-top:1px solid #6b5a50}
+dt{font-family:var(--serif);font-size:27px;color:var(--claro);line-height:1.2}
+dd{margin:4px 0 0;color:#e9e1d4}
+
+.quadro{background:#1d1714;overflow:hidden}
+.quadro iframe{display:block;border:0;width:100%;height:100%}
+#deck{aspect-ratio:16/9;max-height:54svh;margin-inline:auto;width:100%;max-width:calc(54svh*16/9)}
+#deck+.acoes{justify-content:center;margin-top:18px}
+#pos{min-width:5em;text-align:center;font-variant-numeric:tabular-nums}
+.cheia{position:fixed!important;inset:0;z-index:20;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important}
+.sair{display:none}
+.cheia .sair{display:block;position:absolute;top:14px;left:50%;translate:-50%;z-index:2;background:var(--jac);color:var(--cal);border-color:var(--claro);opacity:.35}
+.cheia .sair:hover,.cheia .sair:focus-visible{opacity:1}
+
+#reel{background:var(--terra)}
+#reel .in{display:grid;grid-template-columns:1fr auto;gap:clamp(30px,7vw,110px);align-items:center;max-width:1080px}
+#reel video{height:min(78svh,760px);aspect-ratio:9/16;background:var(--cal)}
+#reel p{margin-top:20px;font-size:20px;max-width:30em}
+#reel ol{list-style:none;padding:0;margin-top:30px}
+#reel li{padding:13px 0;border-top:1px solid #d39a80;font-family:var(--serif);font-size:25px;line-height:1.2}
+
+.fila{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;list-style:none;padding:0}
+.fila button{all:unset;display:block;cursor:zoom-in;width:100%}
+.fila button:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.fila img{width:100%;aspect-ratio:4/5;box-shadow:0 0 0 1px var(--areia)}
+.fila h3{font-size:24px;margin:14px 0 4px}
+.fila p{font-size:16px;line-height:1.4;color:var(--musgo)}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96dvh;color:var(--cal)}
+dialog::backdrop{background:#1d1714ee}
+dialog img{max-height:82dvh;margin-inline:auto}
+dialog .acoes{justify-content:center;margin-top:14px}
+
+#site{background:var(--musgo)}
+#tela{height:62svh;min-height:420px;background:var(--cal)}
+
+#passos .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px)}
+#passos h2{grid-column:1/-1}
+#passos h3{padding-bottom:14px;border-bottom:3px solid var(--terra)}
+#passos ul{list-style:none;padding:0}
+#passos li{padding:14px 0;border-bottom:1px solid var(--areia);line-height:1.4}
+#passos b{display:block;font-weight:700;font-size:19px}
+
+footer{background:var(--jac);color:var(--areia);text-align:center;padding:36px 18px;font-size:16px}
+.faixa{height:88px;background:var(--cob) 50% 0/88px}
+
+@media(max-width:860px){
+ section{min-height:0}
+ #inicio{grid-template-columns:1fr;grid-template-rows:1fr 30svh}
+ #essencia .in,#reel .in,#passos .in{grid-template-columns:1fr}
+ #reel video{height:auto;width:min(100%,360px);margin-inline:auto}
+ .fila{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px}
+ .fila li{flex:0 0 min(72vw,280px);scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section id="inicio">
+  <div>
+    <svg viewBox="0 0 100 100" fill="#A85A3A" aria-hidden="true"><path fill-rule="evenodd" d="M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM68 32A18 18 0 1 1 68 68A18 18 0 1 1 32 68A18 18 0 1 1 32 32A18 18 0 1 1 68 32Z"/><circle cx="50" cy="50" r="6"/></svg>
+    <h1>ZABUMBA</h1>
+    <p class="sub">objetos com memória</p>
+    <button id="comecar">Começar a apresentação</button>
+    <small>Apresentação do projeto, 29 de dezembro de 2026<br>Curadoria Maria Luciele. Criação do mineiro Bruno Pessoa.</small>
+  </div>
+  <div class="parede" aria-hidden="true"></div>
+</section>
+
+<nav aria-label="Etapas">
+  <a href="#essencia">1. Essência</a><a href="#marca">2. Marca</a><a href="#reel">3. Reel</a><a href="#instagram">4. Instagram</a><a href="#site">5. Site</a><a href="#passos">6. Próximos passos</a>
+</nav>
+
+<main>
+<section id="essencia" class="esc">
+  <div class="in">
+    <div>
+      <h2>Todo canto guarda uma história.</h2>
+      <p>Algumas nascem com ele; outras são escolhidas ao longo da vida.</p>
+      <p>A Zabumba nasce do olhar e da dedicação de Maria Luciele para reunir o que o tempo não apaga.</p>
+    </div>
+    <dl>
+      <div><dt>O que é</dt><dd>Uma curadoria de móveis com história, peças restauradas e autorais, objetos e artesanato brasileiro.</dd></div>
+      <div><dt>Para quem</dt><dd>Arquitetos, designers de interiores e pessoas de alta sensibilidade estética.</dd></div>
+      <div><dt>Como fala</dt><dd>Com acolhimento, cultura e segurança. Conta a história da peça e foge da guerra de preço.</dd></div>
+      <div><dt>Onde vive</dt><dd>Em residências, escritórios, lojas e consultórios.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="marca">
+  <div class="in">
+    <div class="topo">
+      <div><h2>A flor, o cobogó e o cordão</h2><p>O nome nasce da flor, e ela é o centro da marca. O tambor entra como referência.</p></div>
+      <button data-cheia="deck">Ver em tela cheia</button>
+    </div>
+    <div class="quadro" id="deck"><button class="sair">Voltar à apresentação</button><iframe src="marca/index.html" title="Slides da marca Zabumba" allow="fullscreen"></iframe></div>
+    <div class="acoes"><button id="ant">Anterior</button><span id="pos" aria-live="polite">1 de 17</span><button id="prox">Avançar</button></div>
+  </div>
+</section>
+
+<section id="reel" class="esc">
+  <div class="in">
+    <div>
+      <h2>A marca em movimento</h2>
+      <p>O primeiro Reel apresenta a Zabumba em 27 segundos, ao som de uma bossa nova.</p>
+      <ol><li>Abertura: a flor se abre no símbolo</li><li>Manifesto: a parede de cobogó</li><li>Acervo: as peças da curadoria</li><li>Assinatura: objetos com memória</li></ol>
+    </div>
+    <video id="filme" src="video/reel01_v05.mp4" poster="img/reel-capa.webp" controls playsinline preload="metadata"></video>
+  </div>
+</section>
+
+<section id="instagram">
+  <div class="in">
+    <div class="topo"><div><h2>Cinco posts para dizer muito prazer</h2><p>A série de lançamento, na ordem de publicação. Toque em um post para ampliar.</p></div></div>
+    <ul class="fila" id="fila"></ul>
+  </div>
+</section>
+
+<section id="site" class="esc">
+  <div class="in">
+    <div class="topo">
+      <div><h2>Um canto brasileiro para o acervo</h2><p>Janela colonial, cobogó, azulejo e lajota. Os contatos do site levam direto ao WhatsApp da Maria Luciele.</p></div>
+      <button data-cheia="tela">Abrir o site inteiro</button>
+    </div>
+    <div class="quadro" id="tela"><button class="sair">Voltar à apresentação</button><iframe src="site/index.html" title="Site da Zabumba" loading="lazy"></iframe></div>
+  </div>
+</section>
+
+<section id="passos">
+  <div class="in">
+    <h2>O que falta para a Zabumba ir ao ar</h2>
+    <div><h3>Para decidir juntos</h3><ul>
+      <li><b>A marca</b>Aprovar o conceito e a sexta cor, o azul de janela colonial.</li>
+      <li><b>O nome no Instagram</b>@zabumba.memoria ou @zabumba.acervo.</li>
+      <li><b>Os serviços para arquitetos</b>Curadoria por projeto, reserva, restauro sob medida e visita ao acervo.</li>
+    </ul></div>
+    <div><h3>Para a Maria Luciele enviar</h3><ul>
+      <li><b>Fotos das peças do acervo</b>Entram no lugar das imagens atuais do site.</li>
+      <li><b>Uma foto dela em alta qualidade</b>Para substituir a provisória que está no site.</li>
+      <li><b>E-mail e endereço do acervo</b>Para completar os contatos do site.</li>
+    </ul></div>
+  </div>
+</section>
+</main>
+<div class="faixa" aria-hidden="true"></div>
+<footer>Design e produção do mineiro Bruno Pessoa</footer>
+
+<dialog id="zoom" aria-label="Post ampliado"><img id="grande" alt=""><div class="acoes esc"><button id="zant">Anterior</button><button id="zfecha">Fechar</button><button id="zprox">Próximo</button></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const posts=[['Muito prazer','Apresenta a marca e a curadora.'],['Manifesto','Todo canto guarda uma história.'],['O acervo','O que a pessoa vai encontrar aqui.'],['Curadoria','O olhar por trás de cada escolha.'],['Para quem projeta','O convite a arquitetos e designers.']];
+$('fila').innerHTML=posts.map(([t,d],i)=>`<li><button data-i="${i}" aria-label="Ampliar post ${i+1}: ${t}"><img src="img/post0${i+1}.webp" alt="Post ${i+1}: ${t}"></button><h3>${t}</h3><p>${d}</p></li>`).join('');
+let z=0;
+const mostra=i=>{z=(i+5)%5;$('grande').src=`img/post0${z+1}.webp`;$('grande').alt='Post '+(z+1)+': '+posts[z][0]};
+$('fila').onclick=e=>{const b=e.target.closest('button');if(b){mostra(+b.dataset.i);$('zoom').showModal()}};
+$('zant').onclick=()=>mostra(z-1);$('zprox').onclick=()=>mostra(z+1);$('zfecha').onclick=()=>$('zoom').close();
+$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};
+$('zoom').onkeydown=e=>{if(e.key==='ArrowRight')mostra(z+1);if(e.key==='ArrowLeft')mostra(z-1)};
+
+$('comecar').onclick=()=>$('essencia').scrollIntoView();
+
+const deck=$('deck').querySelector('iframe'),manda=m=>deck.contentWindow.postMessage(m,'*');
+$('ant').onclick=()=>manda('voltar');$('prox').onclick=()=>manda('avancar');
+addEventListener('message',e=>{if(e.source===deck.contentWindow&&e.data&&e.data.marca)$('pos').textContent=(+e.data.marca)+' de '+(+e.data.total)});
+
+const fecha=()=>{document.querySelectorAll('.cheia').forEach(q=>q.classList.remove('cheia'));document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+document.querySelectorAll('[data-cheia]').forEach(b=>b.onclick=()=>{const q=$(b.dataset.cheia);q.classList.add('cheia');document.body.style.overflow='hidden';q.requestFullscreen?.().catch(()=>{});q.querySelector('iframe').focus()});
+document.querySelectorAll('.sair').forEach(b=>b.onclick=fecha);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)fecha()});
+addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+
+const links=[...document.querySelectorAll('nav a')];
+const secoes=[...document.querySelectorAll('main section')];let atual;
+const marca=()=>{
+  const s=secoes.filter(x=>x.getBoundingClientRect().top<innerHeight/2).pop();
+  if(s===atual)return;atual=s;
+  if(s?.id!=='reel')$('filme').pause();
+  links.forEach(a=>{if(s&&a.hash==='#'+s.id){a.setAttribute('aria-current','step');const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}else a.removeAttribute('aria-current')});
+};
+addEventListener('scroll',marca,{passive:true});addEventListener('resize',marca);marca();
+}
+</script>
+</body>
+</html>
