@@ -113,6 +113,11 @@ footer{background:var(--jac);color:var(--areia);text-align:center;padding:36px 1
  .fila{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px}
  .fila li{flex:0 0 min(72vw,280px);scroll-snap-align:start}
 }
+@media(max-width:860px){
+ .cheia{display:flex!important;flex-direction:column}
+ .cheia .sair{position:static;translate:none;flex:none;width:100%;min-height:48px;border:0;border-radius:0;opacity:1}
+ .cheia iframe{position:static;flex:1;width:100%;height:auto;min-height:0}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
